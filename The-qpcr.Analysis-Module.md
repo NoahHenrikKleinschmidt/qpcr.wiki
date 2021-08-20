@@ -1,0 +1,49 @@
+### Predefined Analyses using `qpcr.Analysis`
+
+The submodule `qpcr.Analysis` (or `qA` for short) contains a number of workflows that allow quick and simple analysis of single datasets or a vast number of datasets alike. 
+
+##### single Delta CT analysis: `qpcr.Analysis.single_deltaCt`
+`qpcr.Analysis.single_deltaCt` is designed to work with one single input data file where the first group of replicates represents the normaliser. 
+`qpcr.Analysis.single_deltaCt` expects the following parameters to work with: 
+
+
+| Parameter        | Explination                                                  | Example                                                      |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| data_file        | the source file                                              | "mydata.csv"                                                 |
+| replicates       | the number of replicates in each group of replicates. Either n (int) or tuple | 3 (each group has 3 replicates) or (3, 3, 2) (two groups each with three replicates, and one with only 2) |
+| mode             | either "replicate" (default) or "stats". determines if results shall be maintained with all replicate values or if Avg+StDev shall be directly computed | replicate" (default) or "stats"                              |
+| group_names      | List of strings (default None) to provide a name to each group of replicates. If None are provided Group1, Group2,… will automatically be assigned | ["GeneX", "GeneY"]                                           |
+| anchor           | "first", "grouped" (default), or float. determines if the first Delta CT shall be taken against either: ("first") the very first entry of the input data file, ("grouped", default) the first entry in each group of replicates respectively, or (any float) any specific given value | "first" or "grouped" (default) or any float (e.g. 5.56)      |
+| dCt_exp          | True (default) / False allows to choose wether to compute $$Ct_1-Ct_0$$ (False) instead of $$2^{(Ct_1-Ct_0)}$$ (True, default) | True (default) / False                                       |
+| export           | True (default) or False. determines wether or not a csv file shall directly be written from the results | True/False                                                   |
+| transpose        | transpose columns and rows during export, True (default) or False | True/False                                                   |
+| exportname_addon | Any string (optional) to add to the name of the exported csv file (if export=True is set) | "My_analysis"                                                |
+
+
+##### Delta-Delta CT analysis: `qpcr.Analysis.delta_deltaCt`
+`qpcr.Analysis.delta_deltaCt` is designed to work with one input file for the data from the normaliser and a list of input files for each of the target genes to be analysed. 
+`qpcr.Analysis.delta_deltaCt` shares many parameters with `qpcr.Analysis.single_deltaCt` but requires a few additional ones. All parameters of `qpcr.Analysis.delta_deltaCt` are:
+
+
+| Parameter        | Explination                                                  | Example                                                      |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| data_files       | the source files                                             | ["geneX.csv", "geneY.csv"]                                   |
+| replicates       | the number of replicates in each group of replicates. Either n (int) or tuple | 3 (each group has 3 replicates) or (3, 3, 2) (two groups each with three replicates, and one with only 2) |
+| mode             | either "replicate" (default) or "stats". determines if results shall be maintained with all replicate values or if Avg+StDev shall be directly computed | replicate" (default) or "stats"                              |
+| normaliser       | a source file for the normaliser                             | "Norm.csv"                                                   |
+| run_names        | List of strings (default "auto"). A name for each of the files within data_files. By default it will pick the filename | ["geneX", "geneY"] or "auto" (default)                       |
+| group_names      | List of strings (default None) to provide a name to each group of replicates. If None are provided Group1, Group2,… will automatically be assigned | ["wildtype", "geneZ_knockout"]                               |
+| anchor           | "first", "grouped" (default), or float. determines if the first Delta CT shall be taken against either: ("first") the very first entry of the input data file, ("grouped", default) the first entry in each group of replicates respectively, or (any float) any specific given value | "first" or "grouped" (default) or any float (e.g. 5.56)      |
+| dCt_exp          | True (default) / False allows to choose wether to compute $$Ct_1-Ct_0$$ (False) instead of $$2^{(Ct_1-Ct_0)}$$ (True, default) | True (default) / False                                       |
+| export           | True (default) or False. determines wether or not a csv file shall directly be written from the results | True/False                                                   |
+| transpose        | transpose columns and rows during export, True (default) or False | True/False                                                   |
+| exportname_addon | Any string (optional) to add to the name of the exported csv file (if export=True is set) | "My_analysis"                                                |
+
+
+##### Preview: `qpcr.Analysis.preview_results`
+`qpcr.Analysis.preview_results` takes in the results dictionary of either `qpcr.Analysis.single_deltaCt` or `qpcr.Analysis.delta_deltaCt` and generates a crude bar chart of the results for each analysed target gene.
+
+![Figure_1](https://user-images.githubusercontent.com/89252165/130232298-256e2d1e-db07-429b-97c3-38bdaebc826d.png)
+
+##### Normalise two conditions: `qpcr.Analysis.normalise_pairs`
+`qpcr.Analysis.normalise_pairs` allows to normalise entire sets of sample dictionaries against a corresponding set of normalisers. This is especially useful when for instance separate RNA isoforms were analysed separately with different primer pairs and are now supposed to be normalised against each other. `qpcr.Analysis.normalise_pairs` takes in a _dictionary of targets_ and a _dictionary of normalisers_ (!). It will then iteratively normalise each target with its corresponding normaliser (hence, both dictionaries must contain the right order of targets and normalisers). Optionally, it is possible to assign `pair_names` to give specific titles to each normalisation. It also takes in arguments `export`(True/False) to save the result directly to a csv file (True is default), if export=True is set, an `export_location` must be given to save the file. It is also possible to transpose the results data using `transpose=True`. 
