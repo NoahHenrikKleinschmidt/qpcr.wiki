@@ -46,9 +46,7 @@ The submodule `qpcr.Analysis` (or `qA` for short) contains a number of workflows
 ```python
 qpcr.Analysis.preview_results(result)
 ```
-
-[f0.pdf](https://github.com/NoahHenrikKleinschmidt/qpcr/files/7027672/f0.pdf)
-
+![image](https://user-images.githubusercontent.com/89252165/130353861-98ca0083-383b-45e1-87e1-99f1ab99daf7.png)
 
 ##### Normalise two conditions: `qpcr.Analysis.normalise_pairs`
 `qpcr.Analysis.normalise_pairs` allows to normalise entire sets of sample dictionaries against a corresponding set of normalisers. This is especially useful when for instance separate RNA isoforms were analysed separately with different primer pairs and are now supposed to be normalised against each other. `qpcr.Analysis.normalise_pairs` takes in a _dictionary of targets_ and a _dictionary of normalisers_ (!). It will then iteratively normalise each target with its corresponding normaliser (hence, both dictionaries must contain the right order of targets and normalisers). Optionally, it is possible to assign `pair_names` to give specific titles to each normalisation. It also takes in arguments `export`(True/False) to save the result directly to a csv file (True is default), if export=True is set, an `export_location` must be given to save the file. It is also possible to transpose the results data using `transpose=True`. 
