@@ -47,7 +47,7 @@ The submodule `qpcr.Analysis` (or `qA` for short) contains a number of workflows
 qpcr.Analysis.preview_results(result)
 ```
 
-![image](https://user-images.githubusercontent.com/89252165/130353861-98ca0083-383b-45e1-87e1-99f1ab99daf7.png)
+[f0.pdf](https://github.com/NoahHenrikKleinschmidt/qpcr/files/7027672/f0.pdf)
 
 
 ##### Normalise two conditions: `qpcr.Analysis.normalise_pairs`
