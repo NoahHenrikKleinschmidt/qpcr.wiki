@@ -44,7 +44,8 @@ The submodule `qpcr.Analysis` (or `qA` for short) contains a number of workflows
 `qpcr.Analysis.preview_results` takes in the results dictionary of either `qpcr.Analysis.single_deltaCt` or `qpcr.Analysis.delta_deltaCt` and generates a bar chart of the results for each analysed target gene and assembles them into a subplots figure. The figure object is returned so it can be saved. The `figsize` can be directly adjusted within `qpcr.Analysis.preview_results`. The layout may also be transposed using `transpose=True`.
 
 ```python
-qpcr.Analysis.preview_results(result)
+f = qpcr.Analysis.preview_results(result)
+f
 ```
 ![image](https://user-images.githubusercontent.com/89252165/130353861-98ca0083-383b-45e1-87e1-99f1ab99daf7.png)
 
@@ -55,8 +56,7 @@ To see all results of one DeltaDelta-Ct analysis within one grouped barchart (gr
 f = qA.make_aggregate_plot(result, title="ddCt rel 28S", figsize=(6, 3.8))
 f
 ```
-![f2](https://user-images.githubusercontent.com/89252165/130361896-77f6134b-b576-4e31-a148-4533ed496b40.png)
-
+![f2](https://user-images.githubusercontent.com/89252165/130361975-9ac6d737-4124-47d0-9498-798348116b0a.png)
 
 ##### Normalise two conditions: `qpcr.Analysis.normalise_pairs`
 `qpcr.Analysis.normalise_pairs` allows to normalise entire sets of sample dictionaries against a corresponding set of normalisers. This is especially useful when for instance separate RNA isoforms were analysed separately with different primer pairs and are now supposed to be normalised against each other. `qpcr.Analysis.normalise_pairs` takes in a _dictionary of targets_ and a _dictionary of normalisers_ (!). It will then iteratively normalise each target with its corresponding normaliser (hence, both dictionaries must contain the right order of targets and normalisers). Optionally, it is possible to assign `pair_names` to give specific titles to each normalisation. It also takes in arguments `export`(True/False) to save the result directly to a csv file (True is default), if export=True is set, an `export_location` must be given to save the file. It is also possible to transpose the results data using `transpose=True`. 
