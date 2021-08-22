@@ -53,7 +53,7 @@ f
 To see all results of one DeltaDelta-Ct analysis within one grouped barchart (grouped according to the groups of replicates) the function `qpcr.Analysis.make_aggregate_plot` may be used. It takes in a results dictionary and the optional parameters `figsize`, `colormap`, and `title`. 
 
 ```python
-f = qA.make_aggregate_plot(result, title="ddCt rel 28S", figsize=(6, 3.8))
+f = qpcr.Analysis.make_aggregate_plot(result, title="ddCt rel 28S", figsize=(6, 3.8))
 f
 ```
 ![f2](https://user-images.githubusercontent.com/89252165/130361975-9ac6d737-4124-47d0-9498-798348116b0a.png)
