@@ -41,7 +41,7 @@ The submodule `qpcr.Analysis` (or `qA` for short) contains a number of workflows
 
 
 ##### Preview: `qpcr.Analysis.preview_results`
-`qpcr.Analysis.preview_results` takes in the results dictionary of either `qpcr.Analysis.single_deltaCt` or `qpcr.Analysis.delta_deltaCt` and generates a bar chart of the results for each analysed target gene and assembles them into a subplots figure. The figure object is returned so it can be saved. The `figsize` can be directly adjusted within `qpcr.Analysis.preview_results`.
+`qpcr.Analysis.preview_results` takes in the results dictionary of either `qpcr.Analysis.single_deltaCt` or `qpcr.Analysis.delta_deltaCt` and generates a bar chart of the results for each analysed target gene and assembles them into a subplots figure. The figure object is returned so it can be saved. The `figsize` can be directly adjusted within `qpcr.Analysis.preview_results`. The layout may also be transposed using `transpose=True`.
 
 ```python
 qpcr.Analysis.preview_results(result)
