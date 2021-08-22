@@ -60,7 +60,10 @@ f
 
 ##### Make grouped barplots for related samples: `qpcr.Analysis.make_grouped_plots`
 When you have measured different isoforms of the same gene or have the same gene under different experimental conditions, you most likely want to display the results side-by-side in a grouped barchart. The `qpcr.Analysis.preview_results` only generates single-dataset barcharts. However, using`qpcr.Analysis.make_grouped_plots` you can easily generate the desired grouped barcharts. The function makes use of an auxiliary function that tries to find related samples by comparing their names (run_names). It will group similarly named samples together and generate a grouped barplot for each group of samples. Note that this method is not 100% reliable and sample nomenclature can greatly aid or impair this process! The function takes in a results dictionary as well as the optional parameters `figsize`, `colormap`. Using the argument `subplots` (default `subplots=True`) you may either generate one figure with subplots for each barplot (similar to preview_results) or using `subplots=False` you may create an individual figure for each plot. If you choose to have individual figures the function will return a list of all figures it created, otherwise it will return only one figure with all the subplots in it. Using `transpose=True` you may change the layout when using `subplots=True`. Notice that the function will create normal barplots for these samples that did not find any related ones. If you only want to plot samples that have found related ones you can use `no_loners=True` to only plot grouped charts and ignore the rest.
-
+```python
+f = qA.make_grouped_plots(result, subplots=True)
+f
+```
 ![f3](https://user-images.githubusercontent.com/89252165/130362344-c88611f9-4388-463e-a437-b233b04ef0a1.png)
 
 
