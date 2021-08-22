@@ -7,7 +7,7 @@ The submodule `qpcr.Analysis` (or `qA` for short) contains a number of workflows
 `qpcr.Analysis.single_deltaCt` expects the following parameters to work with: 
 
 
-| Parameter        | Explination                                                  | Example                                                      |
+| Parameter        | Explanation                                                  | Example                                                      |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | data_file        | the source file                                              | "mydata.csv"                                                 |
 | replicates       | the number of replicates in each group of replicates. Either n (int) or tuple | 3 (each group has 3 replicates) or (3, 3, 2) (two groups each with three replicates, and one with only 2) |
@@ -25,7 +25,7 @@ The submodule `qpcr.Analysis` (or `qA` for short) contains a number of workflows
 `qpcr.Analysis.delta_deltaCt` shares many parameters with `qpcr.Analysis.single_deltaCt` but requires a few additional ones. All parameters of `qpcr.Analysis.delta_deltaCt` are:
 
 
-| Parameter        | Explination                                                  | Example                                                      |
+| Parameter        | Explanation                                                  | Example                                                      |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | data_files       | the source files                                             | ["geneX.csv", "geneY.csv"]                                   |
 | replicates       | the number of replicates in each group of replicates. Either n (int) or tuple | 3 (each group has 3 replicates) or (3, 3, 2) (two groups each with three replicates, and one with only 2) |
@@ -60,7 +60,14 @@ f
 ![f2](https://user-images.githubusercontent.com/89252165/130361975-9ac6d737-4124-47d0-9498-798348116b0a.png)
 
 ##### Make grouped barplots for related samples: `qpcr.Analysis.make_grouped_plots`
-When you have measured different isoforms of the same gene or have the same gene under different experimental conditions, you most likely want to display the results side-by-side in a grouped barchart. The `qpcr.Analysis.preview_results` only generates single-dataset barcharts. However, using`qpcr.Analysis.make_grouped_plots` you can easily generate the desired grouped barcharts. The function makes use of an auxiliary function that tries to find related samples by comparing their names (run_names). It will group similarly named samples together and generate a grouped barplot for each group of samples. Note that this method is not 100% reliable and sample nomenclature can greatly aid or impair this process! The function takes in a results dictionary as well as the optional parameters `figsize`, `colormap`. Using the argument `subplots` (default `subplots=True`) you may either generate one figure with subplots for each barplot (similar to preview_results) or using `subplots=False` you may create an individual figure for each plot. If you choose to have individual figures the function will return a list of all figures it created, otherwise it will return only one figure with all the subplots in it. Using `transpose=True` you may change the layout when using `subplots=True`. Notice that the function will create normal barplots for these samples that did not find any related ones. If you only want to plot samples that have found related ones you can use `no_loners=True` to only plot grouped charts and ignore the rest.
+When you have measured different isoforms of the same gene or have the same gene under different experimental conditions, you most likely want to display the results side-by-side in a grouped barchart. The `qpcr.Analysis.preview_results` only generates single-dataset barcharts. However, using`qpcr.Analysis.make_grouped_plots` you can easily generate the desired grouped barcharts. The function makes use of an auxiliary function that tries to find related samples by comparing their names (run_names). It will group similarly named samples together and generate a grouped barplot for each group of samples. 
+
+Note that this method is not 100% reliable and sample nomenclature can greatly aid or impair this process! The function takes in a results dictionary as well as the optional parameters `figsize` and `colormap`. Using the argument `subplots` (default `subplots=True`) you may either generate one figure with subplots for each barplot (similar to preview_results) or using `subplots=False` you may create an individual figure for each plot. If you choose to have individual figures the function will return a list of all figures it created, otherwise it will return only one figure with all the subplots in it. Using `transpose=True` you may change the layout when using `subplots=True`. Notice that the function will create normal barplots for these samples that did not find any related ones. If you only want to plot samples that have found related ones you can use `no_loners=True` to only plot grouped charts and ignore the rest.
+
+Normally, the function will use the entire run_names to find matching samples. If you only wish to use part of the names you may use the optional parameter `match_first=True` together with  `delimiter="_"` which tell the function to split the run_names at the delimiter and only use the first word as search-key (this was primarily developed for operability within the [qpcr-Analyser web-app](https://github.com/NoahHenrikKleinschmidt/qpcr-Analyser.git) and is usually not relevant for the coding-user). 
+
+If no appropriate groupings were found it could be due to the similarity _cutoff_. By default `cutoff=0.63` but this may be adjusted to any value 0-1 to assist finding the desired sample groups.  
+
 ```python
 f = qA.make_grouped_plots(result, subplots=True)
 f
