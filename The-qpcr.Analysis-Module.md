@@ -47,7 +47,8 @@ The submodule `qpcr.Analysis` (or `qA` for short) contains a number of workflows
 f = qpcr.Analysis.preview_results(result)
 f
 ```
-![image](https://user-images.githubusercontent.com/89252165/130353861-98ca0083-383b-45e1-87e1-99f1ab99daf7.png)
+![f0](https://user-images.githubusercontent.com/89252165/130362851-5d2d157a-49b0-4a21-8886-df9721542da7.png)
+
 
 ##### Show all results in one grouped chart: `qpcr.Analysis.make_aggregate_plot`
 To see all results of one DeltaDelta-Ct analysis within one grouped barchart (grouped according to the groups of replicates) the function `qpcr.Analysis.make_aggregate_plot` may be used. It takes in a results dictionary and the optional parameters `figsize`, `colormap`, and `title`. 
